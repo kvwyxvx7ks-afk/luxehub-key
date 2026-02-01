@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LUXEHUB Key Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0f0f0f;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .box {
+        background: #1a1a1a;
+        padding: 25px;
+        border-radius: 14px;
+        width: 300px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,255,255,0.2);
+    }
+
+    h1 {
+        margin: 0;
+        color: cyan;
+    }
+
+    p {
+        font-size: 14px;
+        opacity: 0.8;
+        margin-bottom: 15px;
+    }
+
+    .key {
+        background: #111;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 18px;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        user-select: all;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: cyan;
+        color: black;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+
+    button:hover {
+        background: #00dddd;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>LUXEHUB</h1>
+    <p>Generate your access key</p>
+
+    <div class="key" id="key">Click Generate</div>
+
+    <button onclick="generateKey()">Generate Key</button>
+    <button onclick="copyKey()">Copy Key</button>
+</div>
+
+<script>
+function generateKey() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let key = "LUXE-";
+    for (let i = 0; i < 4; i++) {
+        key += chars[Math.floor(Math.random() * chars.length)];
+    }
+    key += "-";
+    for (let i = 0; i < 4; i++) {
+        key += chars[Math.floor(Math.random() * chars.length)];
+    }
+    document.getElementById("key").textContent = key;
+}
+
+function copyKey() {
+    const key = document.getElementById("key").textContent;
+    navigator.clipboard.writeText(key);
+    alert("Key copied!");
+}
+</script>
+
+</body>
+</html>
